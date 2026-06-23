@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pierawafs | IT Consultant & Digital Solutions</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- EmailJS Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafcff;
+      color: #121826;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #0a2b5e;
+      --primary-dark: #061c3f;
+      --accent: #2d7a9b;
+      --accent-light: #eef3fc;
+      --gray-100: #f3f6fc;
+      --gray-200: #e9edf2;
+      --text-muted: #4a5b6e;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+      --success: #2ed573;
+      --warning: #ffa502;
+      --danger: #ff4757;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    header {
+      background: white;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      background-color: rgba(255, 255, 255, 0.96);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0a2b5e, #2d7a9b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: block;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e2f3e;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--primary);
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      background: transparent;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-block;
+      text-decoration: none;
+      transition: 0.2s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(10, 43, 94, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-block;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(10, 43, 94, 0.05);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-block;
+      text-decoration: none;
+      transition: 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-success:hover {
+      background: #23b85e;
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: #e0434f;
+      transform: scale(1.05);
+    }
+
+    .btn-small {
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      border-radius: 20px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-small:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .hero {
+      padding: 80px 0 70px;
+      background: linear-gradient(145deg, #ffffff 0%, #f6fafe 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.3s forwards;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateX(-80px);
+      animation: slideInLeft 1s ease 0.5s forwards;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 90%;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 1s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 1.2s forwards;
+    }
+
+    .hero-image {
+      flex: 0.9;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400"><rect width="500" height="400" fill="%23eef3fc" rx="20"/><path fill="%232d7a9b" d="M120 180 L220 120 L320 180 L320 280 L220 340 L120 280 Z" opacity="0.2"/><circle cx="220" cy="220" r="42" fill="%230a2b5e" opacity="0.1"/><path fill="%230a2b5e" d="M270 220 L310 200 L310 260 L270 240Z" opacity="0.4"/><circle cx="190" cy="200" r="12" fill="%232d7a9b"/><rect x="280" y="150" width="70" height="8" rx="4" fill="%230a2b5e" opacity="0.2"/><rect x="160" y="280" width="100" height="10" rx="5" fill="%232d7a9b" opacity="0.2"/></svg>') center/contain no-repeat;
+      min-height: 320px;
+      background-size: contain;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 1.4s forwards;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-80px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 48px;
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 28px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-icon {
+      font-size: 2.6rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+    }
+
+    .about-wrap {
+      background: var(--gray-100);
+      border-radius: 48px;
+      padding: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1.2;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: #2c3e4e;
+    }
+
+    .stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item h4 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    .testimonial i {
+      color: var(--accent);
+      font-size: 1.8rem;
+      opacity: 0.5;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: #2c3e4e;
+    }
+
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .client-name {
+      font-weight: 700;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #0a2b5e 0%, #154b6e 100%);
+      border-radius: 48px;
+      color: white;
+      text-align: center;
+      padding: 64px 40px;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.9;
+    }
+
+    .cta-section .btn-primary {
+      background: white;
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .cta-section .btn-primary:hover {
+      background: #f0f4fa;
+      transform: translateY(-2px);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 30px;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(46, 213, 115, 0.2);
+      color: #2ed573;
+      border: 1px solid #2ed573;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff4757;
+      border: 1px solid #ff4757;
+    }
+
+    .form-status.loading {
+      display: block;
+      background: rgba(255, 165, 0, 0.2);
+      color: #ffa502;
+      border: 1px solid #ffa502;
+    }
+
+    footer {
+      background-color: #0a1a2a;
+      color: #cddfe7;
+      padding: 48px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #b0c4d9;
+      text-decoration: none;
+      line-height: 1.7;
+    }
+
+    .social i {
+      font-size: 1.4rem;
+      margin-right: 16px;
+      transition: color 0.2s;
+    }
+
+    .social i:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.85rem;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s ease-in-out infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .highlight-form {
+      animation: highlightPulse 1.5s ease 3;
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 122, 155, 0); }
+      50% { box-shadow: 0 0 30px 10px rgba(45, 122, 155, 0.3); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background: var(--success);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      z-index: 9999;
+      transform: translateX(120%);
+      transition: 0.4s ease;
+      font-weight: 600;
+      max-width: 350px;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    /* ===== DETAIL VIEW ===== */
+    .detail-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .detail-overlay.active {
+      display: flex;
+    }
+
+    .detail-card {
+      background: white;
+      max-width: 950px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 40px;
+      padding: 48px 40px;
+      box-shadow: 0 40px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .detail-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: #5a6b7e;
+      cursor: pointer;
+      transition: 0.2s;
+      z-index: 10;
+      padding: 0 8px;
+    }
+
+    .detail-close:hover {
+      color: #0a2b5e;
+      transform: rotate(90deg);
+    }
+
+    .detail-card h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+      clear: both;
+    }
+
+    .detail-card .subhead {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    .detail-card .category-title {
+      font-size: 1.3rem;
+      margin: 28px 0 16px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-card .category-title i {
+      color: var(--accent);
+    }
+
+    /* ===== SERVICE LIST ===== */
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--gray-100);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--accent);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideUp 0.5s ease forwards;
+    }
+
+    .service-item:hover {
+      background: #e5edf8;
+      transform: translateX(4px);
+      border-left-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .service-item .diagram-icon {
+      min-width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 14px;
+      font-size: 1.5rem;
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: 0.3s;
+    }
+
+    .service-item:hover .diagram-icon {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .service-item .info {
+      flex: 1;
+    }
+
+    .service-item .info h4 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .service-item .info h4 .badge {
+      font-size: 0.55rem;
+      background: var(--accent);
+      color: white;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .service-item .info p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .service-item .info .sub-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .service-item .info .sub-items .sub-item {
+      background: white;
+      padding: 3px 10px;
+      border-radius: 14px;
+      font-size: 0.65rem;
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .service-item .info .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .service-item .info .tech-tags span {
+      background: white;
+      padding: 2px 10px;
+      border-radius: 16px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--gray-200);
+    }
+
+    .service-item .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .service-item .btn-group .btn-small-add {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 3px 10px;
+      border-radius: 14px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .service-item .btn-group .btn-small-add:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .about-wrap {
+      background: var(--gray-100);
+      border-radius: 48px;
+      padding: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1.2;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: #2c3e4e;
+    }
+
+    .stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item h4 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    .testimonial i {
+      color: var(--accent);
+      font-size: 1.8rem;
+      opacity: 0.5;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: #2c3e4e;
+    }
+
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .client-name {
+      font-weight: 700;
+    }
+
+    .cta-section {
+      background: linear-gradient(135deg, #0a2b5e 0%, #154b6e 100%);
+      border-radius: 48px;
+      color: white;
+      text-align: center;
+      padding: 64px 40px;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.9;
+    }
+
+    .cta-section .btn-primary {
+      background: white;
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .cta-section .btn-primary:hover {
+      background: #f0f4fa;
+      transform: translateY(-2px);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 30px;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(46, 213, 115, 0.2);
+      color: #2ed573;
+      border: 1px solid #2ed573;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff4757;
+      border: 1px solid #ff4757;
+    }
+
+    .form-status.loading {
+      display: block;
+      background: rgba(255, 165, 0, 0.2);
+      color: #ffa502;
+      border: 1px solid #ffa502;
+    }
+
+    footer {
+      background-color: #0a1a2a;
+      color: #cddfe7;
+      padding: 48px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #b0c4d9;
+      text-decoration: none;
+      line-height: 1.7;
+    }
+
+    .social i {
+      font-size: 1.4rem;
+      margin-right: 16px;
+      transition: color 0.2s;
+    }
+
+    .social i:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.85rem;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s ease-in-out infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .highlight-form {
+      animation: highlightPulse 1.5s ease 3;
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 122, 155, 0); }
+      50% { box-shadow: 0 0 30px 10px rgba(45, 122, 155, 0.3); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background: var(--success);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      z-index: 9999;
+      transform: translateX(120%);
+      transition: 0.4s ease;
+      font-weight: 600;
+      max-width: 350px;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      .hero-content h1 { font-size: 2.3rem; }
+      .navbar { flex-direction: column; gap: 12px; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+      .hero-grid { flex-direction: column; }
+      .about-wrap { padding: 32px; }
+      .section { padding: 60px 0; }
+      .detail-card { padding: 24px 16px; }
+      .service-item { flex-direction: column; align-items: flex-start; padding: 14px; }
+      .service-item .diagram-icon { min-width: 40px; height: 40px; font-size: 1.2rem; }
+      .service-item .info h4 { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+   
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <h1>Pierawafs</h1>
+          <span>IT Consultant & Strategy</span>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#testimonials">Clients</a>
+          <a href="#contact" class="btn-outline">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-microchip"></i> Next-gen IT Consulting</div>
+          <h1>Future-proof your business with <span style="color: #2d7a9b;">Pierawafs</span></h1>
+          <p>Strategic IT advisory, cloud transformation, cybersecurity, and tailored digital solutions. We help enterprises scale with resilience.</p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">Start a project <i class="fas fa-arrow-right"></i></a>
+            <a href="#services" class="btn-secondary">Explore services</a>
+          </div>
+        </div>
+        <div class="hero-image"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">Core IT Consulting Expertise</h2>
+        <p class="section-sub">We deliver modern IT frameworks, from infrastructure to innovation — tailored to your industry. <strong>Click any card to explore details.</strong></p>
+        <div class="services-grid">
+          <div class="service-card" onclick="openDetail('cloud')">
+            <div class="service-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <h3>Cloud & DevOps</h3>
+            <p>AWS, Azure, Google Cloud — CI/CD pipelines, infrastructure as code, and migration strategies. <strong style="color:var(--accent);">Click for details →</strong></p>
+          </div>
+          <div class="service-card" onclick="openDetail('networking')">
+            <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+            <h3>Networking & CCTV</h3>
+            <p>CCTV systems, computer networking, maintenance, routers. <strong style="color:var(--accent);">Click for details →</strong></p>
+          </div>
+          <div class="service-card" onclick="openDetail('data')">
+            <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Data & Analytics</h3>
+            <p>Business intelligence, AI/ML integration, data warehousing, and real-time dashboards. <strong style="color:var(--accent);">Click for details →</strong></p>
+          </div>
+          <div class="service-card" onclick="openDetail('printers')">
+            <div class="service-icon"><i class="fas fa-print"></i></div>
+            <h3>Printers</h3>
+            <p>Complete printer solutions: sales, maintenance, and support for all printer types. <strong style="color:var(--accent);">Click for details →</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-wrap">
+          <div class="about-text">
+            <h2>Why partner with <span style="color: #0a2b5e;">Pierawafs</span>?</h2>
+            <p>We're not just IT consultants — we're strategic partners committed to aligning technology with your business goals. With over a decade of cross-industry experience, Pierawafs delivers measurable results, operational efficiency, and innovation that scales.</p>
+            <p>Our approach blends deep technical expertise with a human-centric mindset, ensuring every solution is secure, sustainable, and future-ready.</p>
+            <div class="stats">
+              <div class="stat-item"><h4>98%</h4><p>Client retention rate</p></div>
+              <div class="stat-item"><h4>150+</h4><p>Projects delivered</p></div>
+              <div class="stat-item"><h4>24/7</h4><p>Global support</p></div>
+            </div>
+          </div>
+          <div style="flex:0.8; text-align:center;">
+            <i class="fas fa-laptop-code" style="font-size: 6rem; color: #2d7a9b; opacity: 0.7;"></i>
+            <p style="margin-top: 1rem; font-weight:500;">Certified experts <i class="fas fa-check-circle" style="color:#0a2b5e;"></i></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section" style="background: #ffffff;">
+      <div class="container">
+        <h2 class="section-title">What our clients say</h2>
+        <p class="section-sub">Trusted by innovative companies worldwide — from startups to enterprises.</p>
+        <div class="testimonial-grid">
+          <div class="testimonial">
+            <i class="fas fa-quote-left"></i>
+            <p>Pierawafs transformed our cloud infrastructure, reducing operational costs by 34% while boosting performance. Their strategic vision and execution are unmatched.</p>
+            <div class="client">
+              <div><i class="fas fa-user-circle" style="font-size: 2rem; color: #0a2b5e;"></i></div>
+              <div><span class="client-name">Marie Leduc</span><br>CTO, FinScale</div>
+            </div>
+          </div>
+          <div class="testimonial">
+            <i class="fas fa-quote-left"></i>
+            <p>The cybersecurity framework they implemented gave us complete peace of mind. Their audit readiness and proactive monitoring are world-class.</p>
+            <div class="client">
+              <div><i class="fas fa-user-circle" style="font-size: 2rem; color: #0a2b5e;"></i></div>
+              <div><span class="client-name">James Omondi</span><br>Director, HealthTech Labs</div>
+            </div>
+          </div>
+          <div class="testimonial">
+            <i class="fas fa-quote-left"></i>
+            <p>Exceptional data strategy and BI dashboards. Pierawafs helped us unlock hidden insights, directly improving revenue growth by 22%.</p>
+            <div class="client">
+              <div><i class="fas fa-user-circle" style="font-size: 2rem; color: #0a2b5e;"></i></div>
+              <div><span class="client-name">Elena Voss</span><br>CEO, Voss Retail</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="cta-section">
+          <h2>Ready to accelerate your IT journey?</h2>
+          <p>Let's discuss how Pierawafs can help you achieve scalable, secure and innovative outcomes.</p>
+          <form id="contactForm" style="max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; text-align: left;">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <input type="text" name="user_name" placeholder="Full name" style="flex:1; padding: 12px 16px; border-radius: 50px; border: none; outline: none; font-family: inherit;" required id="nameInput">
+              <input type="email" name="user_email" placeholder="Email address" style="flex:1; padding: 12px 16px; border-radius: 50px; border: none; outline: none; font-family: inherit;" required id="emailInput">
+            </div>
+            <input type="text" name="user_phone" placeholder="Phone number (optional)" style="padding: 12px 16px; border-radius: 50px; border: none; outline: none; font-family: inherit;" id="phoneInput">
+            <textarea rows="3" name="message" placeholder="Tell us about your project..." style="border-radius: 28px; padding: 12px 18px; border: none; font-family: inherit; resize: vertical;" required id="messageInput"></textarea>
+            <div style="text-align: center;">
+              <button type="submit" class="btn-primary" style="background: white; color: #0a2b5e; width: auto; padding: 12px 36px;" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Send Inquiry
+              </button>
+            </div>
+            <div id="formStatus" class="form-status"></div>
+          </form>
+          <div style="margin-top: 32px; display: flex; justify-content: center; gap: 28px; font-size: 0.9rem;">
+            <span><i class="fas fa-phone-alt"></i> +254797887980</span>
+            <span><i class="fas fa-envelope"></i> Pierawafs947@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== DETAIL OVERLAYS ===== -->
+  <!-- Cloud & DevOps -->
+  <div class="detail-overlay" id="cloudOverlay">
+    <div class="detail-card">
+      <button class="detail-close" onclick="closeDetail('cloud')">&times;</button>
+      <h2><i class="fas fa-cloud-upload-alt" style="color:var(--accent);"></i> Cloud & DevOps</h2>
+      <p class="subhead">End-to-end cloud solutions and DevOps practices to accelerate your software delivery and infrastructure scalability.</p>
+      
+      <h3 class="category-title"><i class="fas fa-cloud"></i> Cloud Platforms</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fab fa-aws"></i></div>
+          <div class="info">
+            <h4>AWS <span class="badge">Expert</span></h4>
+            <p>Amazon Web Services cloud architecture, migration, and management.</p>
+            <div class="sub-items">
+              <span class="sub-item">EC2</span>
+              <span class="sub-item">S3 Storage</span>
+              <span class="sub-item">RDS Database</span>
+              <span class="sub-item">Lambda</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fab fa-microsoft"></i></div>
+          <div class="info">
+            <h4>Azure <span class="badge">Expert</span></h4>
+            <p>Microsoft Azure cloud solutions with integrated Microsoft ecosystem.</p>
+            <div class="sub-items">
+              <span class="sub-item">Virtual Machines</span>
+              <span class="sub-item">Azure SQL</span>
+              <span class="sub-item">App Services</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fab fa-google"></i></div>
+          <div class="info">
+            <h4>Google Cloud (GCP) <span class="badge">Advanced</span></h4>
+            <p>Google Cloud Platform for analytics, AI, and scalable computing.</p>
+            <div class="sub-items">
+              <span class="sub-item">Compute Engine</span>
+              <span class="sub-item">BigQuery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-code-branch"></i> DevOps Tools</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-robot"></i></div>
+          <div class="info">
+            <h4>Jenkins CI/CD <span class="badge">Advanced</span></h4>
+            <p>Automated build, test, and deployment pipelines with Jenkins.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fab fa-github"></i></div>
+          <div class="info">
+            <h4>GitHub Actions <span class="badge">Advanced</span></h4>
+            <p>Native GitHub CI/CD workflows for automated testing and deployment.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fab fa-gitlab"></i></div>
+          <div class="info">
+            <h4>GitLab CI/CD <span class="badge">Advanced</span></h4>
+            <p>Complete DevOps platform with integrated CI/CD pipelines.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-cubes"></i> Infrastructure as Code</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-code"></i></div>
+          <div class="info">
+            <h4>Terraform <span class="badge">Expert</span></h4>
+            <p>Multi-cloud infrastructure provisioning with Terraform.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-cloud"></i></div>
+          <div class="info">
+            <h4>AWS CloudFormation <span class="badge">Expert</span></h4>
+            <p>AWS native infrastructure as code with CloudFormation templates.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-cogs"></i></div>
+          <div class="info">
+            <h4>Ansible <span class="badge">Advanced</span></h4>
+            <p>Configuration management and automation with Ansible.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-docker"></i> Containerization</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fab fa-docker"></i></div>
+          <div class="info">
+            <h4>Docker <span class="badge">Expert</span></h4>
+            <p>Containerization of applications using Docker.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-ship"></i></div>
+          <div class="info">
+            <h4>Kubernetes <span class="badge">Expert</span></h4>
+            <p>Container orchestration with Kubernetes for scalable deployments.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-server"></i></div>
+          <div class="info">
+            <h4>Amazon ECS <span class="badge">Advanced</span></h4>
+            <p>AWS container orchestration service for Docker containers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Networking & CCTV -->
+  <div class="detail-overlay" id="networkingOverlay">
+    <div class="detail-card">
+      <button class="detail-close" onclick="closeDetail('networking')">&times;</button>
+      <h2><i class="fas fa-network-wired" style="color:var(--accent);"></i> Networking & CCTV Solutions</h2>
+      <p class="subhead">Complete networking and surveillance solutions for your business security and connectivity needs.</p>
+      
+      <h3 class="category-title"><i class="fas fa-video"></i> CCTV Camera Systems</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-camera"></i></div>
+          <div class="info">
+            <h4>Dahua Cameras <span class="badge">Premium</span></h4>
+            <p>Professional Dahua surveillance cameras with advanced features.</p>
+            <div class="sub-items">
+              <span class="sub-item">PTZ</span>
+              <span class="sub-item">Dome</span>
+              <span class="sub-item">Bullet</span>
+              <span class="sub-item">IP</span>
+              <span class="sub-item">Analog</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-camera"></i></div>
+          <div class="info">
+            <h4>Hikvision Cameras <span class="badge">Expert</span></h4>
+            <p>Industry-leading Hikvision cameras known for reliability.</p>
+            <div class="sub-items">
+              <span class="sub-item">PTZ</span>
+              <span class="sub-item">Dome</span>
+              <span class="sub-item">Bullet</span>
+              <span class="sub-item">IP</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-camera"></i></div>
+          <div class="info">
+            <h4>Tiandy Cameras <span class="badge">Value</span></h4>
+            <p>Tiandy cameras offer excellent value with reliable performance.</p>
+            <div class="sub-items">
+              <span class="sub-item">PTZ</span>
+              <span class="sub-item">Dome</span>
+              <span class="sub-item">Bullet</span>
+              <span class="sub-item">IP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-hdd"></i> Network Video Recorders (NVR)</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-server"></i></div>
+          <div class="info">
+            <h4>Dahua NVRs <span class="badge">Premium</span></h4>
+            <div class="sub-items">
+              <span class="sub-item">4-Channel</span>
+              <span class="sub-item">8-Channel</span>
+              <span class="sub-item">16-Channel</span>
+              <span class="sub-item">32-Channel</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-server"></i></div>
+          <div class="info">
+            <h4>Hikvision NVRs <span class="badge">Expert</span></h4>
+            <div class="sub-items">
+              <span class="sub-item">4-Channel</span>
+              <span class="sub-item">8-Channel</span>
+              <span class="sub-item">16-Channel</span>
+              <span class="sub-item">32-Channel</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-server"></i></div>
+          <div class="info">
+            <h4>Tiandy NVRs <span class="badge">Value</span></h4>
+            <div class="sub-items">
+              <span class="sub-item">4-Channel</span>
+              <span class="sub-item">8-Channel</span>
+              <span class="sub-item">16-Channel</span>
+              <span class="sub-item">32-Channel</span>
+              <span class="sub-item">40-Channel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-plug"></i> Cabling & Accessories</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-ethernet"></i></div>
+          <div class="info">
+            <h4>Cat6 Cables <span class="badge">UTP</span></h4>
+            <div class="sub-items">
+              <span class="sub-item">Per Meter</span>
+              <span class="sub-item">Full Roll (305m)</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-plug"></i></div>
+          <div class="info">
+            <h4>Accessories <span class="badge">Essentials</span></h4>
+            <div class="sub-items">
+              <span class="sub-item">RJ45 Connectors (100pcs)</span>
+              <span class="sub-item">Camera Mounts</span>
+              <span class="sub-item">Power Supply 12V</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-network-wired"></i> Networking Services</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-server"></i></div>
+          <div class="info">
+            <h4>Network Installation <span class="badge">Expert</span></h4>
+            <p>Professional structured cabling, LAN/WAN setup, and network infrastructure.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-tools"></i></div>
+          <div class="info">
+            <h4>Computer Maintenance <span class="badge">Advanced</span></h4>
+            <p>Hardware repairs, software updates, virus removal, and performance tuning.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-wifi"></i></div>
+          <div class="info">
+            <h4>Router Installation <span class="badge">Expert</span></h4>
+            <p>Professional configuration of routers, firewalls, and access points.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & Analytics -->
+  <div class="detail-overlay" id="dataOverlay">
+    <div class="detail-card">
+      <button class="detail-close" onclick="closeDetail('data')">&times;</button>
+      <h2><i class="fas fa-chart-line" style="color:var(--accent);"></i> Data & Analytics</h2>
+      <p class="subhead">Turn your raw data into actionable insights with modern analytics, AI, and business intelligence solutions.</p>
+
+      <h3 class="category-title"><i class="fas fa-database"></i> Data Warehousing</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-snowflake"></i></div>
+          <div class="info">
+            <h4>Snowflake <span class="badge">Expert</span></h4>
+            <p>Cloud-native data warehousing with automatic scaling and data sharing.</p>
+            <div class="sub-items">
+              <span class="sub-item">Setup</span>
+              <span class="sub-item">Monthly</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fab fa-google"></i></div>
+          <div class="info">
+            <h4>BigQuery <span class="badge">Expert</span></h4>
+            <p>Google's serverless data warehouse for fast SQL analytics on massive datasets.</p>
+            <div class="sub-items">
+              <span class="sub-item">Setup</span>
+              <span class="sub-item">Monthly</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-database"></i></div>
+          <div class="info">
+            <h4>Amazon Redshift <span class="badge">Expert</span></h4>
+            <p>Fast, fully managed data warehouse for analytics and reporting.</p>
+            <div class="sub-items">
+              <span class="sub-item">Setup</span>
+              <span class="sub-item">Monthly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-chart-pie"></i> Business Intelligence</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-chart-bar"></i></div>
+          <div class="info">
+            <h4>Power BI <span class="badge">Expert</span></h4>
+            <p>Interactive dashboards and reports with Microsoft Power BI.</p>
+            <div class="sub-items">
+              <span class="sub-item">Setup</span>
+              <span class="sub-item">Monthly</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-chart-pie"></i></div>
+          <div class="info">
+            <h4>Tableau <span class="badge">Expert</span></h4>
+            <p>Powerful data visualization platform for insights and storytelling.</p>
+            <div class="sub-items">
+              <span class="sub-item">Setup</span>
+              <span class="sub-item">Monthly</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-eye"></i></div>
+          <div class="info">
+            <h4>Looker <span class="badge">Advanced</span></h4>
+            <p>Modern data platform for exploring, analyzing, and sharing business insights.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-brain"></i> AI & Machine Learning</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-brain"></i></div>
+          <div class="info">
+            <h4>TensorFlow <span class="badge">Advanced</span></h4>
+            <p>Open-source ML framework for neural networks and deep learning models.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-fire"></i></div>
+          <div class="info">
+            <h4>PyTorch <span class="badge">Advanced</span></h4>
+            <p>Deep learning framework with dynamic computation and Python native support.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-magic"></i></div>
+          <div class="info">
+            <h4>AWS SageMaker <span class="badge">Expert</span></h4>
+            <p>Fully managed platform for building, training, and deploying ML models.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-stream"></i> Real-time Analytics</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-bolt"></i></div>
+          <div class="info">
+            <h4>Apache Kafka <span class="badge">Advanced</span></h4>
+            <p>Distributed streaming platform for real-time data pipelines.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-rocket"></i></div>
+          <div class="info">
+            <h4>Apache Flink <span class="badge">Advanced</span></h4>
+            <p>Framework for distributed, high-performance stream and batch processing.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-stream"></i></div>
+          <div class="info">
+            <h4>AWS Kinesis <span class="badge">Expert</span></h4>
+            <p>Real-time data streaming service for log analysis and dashboards.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printers -->
+  <div class="detail-overlay" id="printersOverlay">
+    <div class="detail-card">
+      <button class="detail-close" onclick="closeDetail('printers')">&times;</button>
+      <h2><i class="fas fa-print" style="color:var(--accent);"></i> Printer Solutions</h2>
+      <p class="subhead">Complete printer sales, maintenance, and support for all printer types available in the market.</p>
+
+      <h3 class="category-title"><i class="fas fa-file-pdf"></i> Inkjet Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>HP Deskjet <span class="badge">Popular</span></h4>
+            <p>High-quality color printing for home and small office use.</p>
+            <div class="sub-items">
+              <span class="sub-item">Deskjet 2700</span>
+              <span class="sub-item">Deskjet 4100</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Canon PIXMA <span class="badge">Popular</span></h4>
+            <p>Professional photo and document printing with fine print head technology.</p>
+            <div class="sub-items">
+              <span class="sub-item">PIXMA G3410</span>
+              <span class="sub-item">PIXMA TS5350</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Epson EcoTank <span class="badge">Popular</span></h4>
+            <p>High-capacity ink tank printers with low cost per page.</p>
+            <div class="sub-items">
+              <span class="sub-item">EcoTank L3110</span>
+              <span class="sub-item">EcoTank L3210</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Brother Inkjet <span class="badge">Value</span></h4>
+            <p>Reliable inkjet printers with affordable running costs.</p>
+            <div class="sub-items">
+              <span class="sub-item">Brother DCP-T310</span>
+              <span class="sub-item">Brother DCP-T420</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-file-alt"></i> Laser Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>HP LaserJet <span class="badge">Expert</span></h4>
+            <p>Fast, high-volume printing for busy offices and enterprises.</p>
+            <div class="sub-items">
+              <span class="sub-item">LaserJet M404</span>
+              <span class="sub-item">LaserJet MFP M234</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Brother Laser <span class="badge">Expert</span></h4>
+            <p>Reliable workhorses for business printing with high volume capacity.</p>
+            <div class="sub-items">
+              <span class="sub-item">HL-L2360</span>
+              <span class="sub-item">MFC-L2700</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Canon imageCLASS <span class="badge">Expert</span></h4>
+            <p>Professional laser printers with advanced security and connectivity.</p>
+            <div class="sub-items">
+              <span class="sub-item">imageCLASS LBP350</span>
+              <span class="sub-item">imageCLASS MF449</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Xerox Laser <span class="badge">Enterprise</span></h4>
+            <p>High-end laser printers for enterprise environments.</p>
+            <div class="sub-items">
+              <span class="sub-item">Xerox Phaser</span>
+              <span class="sub-item">Xerox B205</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-print"></i> Multifunction Printers (MFP)</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>HP OfficeJet <span class="badge">Expert</span></h4>
+            <p>All-in-one printers for small to medium offices.</p>
+            <div class="sub-items">
+              <span class="sub-item">OfficeJet Pro 8025</span>
+              <span class="sub-item">OfficeJet 7210</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Brother MFC <span class="badge">Expert</span></h4>
+            <p>Reliable all-in-one printers for busy offices.</p>
+            <div class="sub-items">
+              <span class="sub-item">MFC-J880</span>
+              <span class="sub-item">MFC-L2710</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Canon MAXIFY <span class="badge">Expert</span></h4>
+            <p>Professional printing, scanning, and copying for small businesses.</p>
+            <div class="sub-items">
+              <span class="sub-item">MAXIFY GX4020</span>
+              <span class="sub-item">MAXIFY MB2120</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-print"></i></div>
+          <div class="info">
+            <h4>Konica Minolta <span class="badge">Enterprise</span></h4>
+            <p>Advanced MFPs with workflow integration and document management.</p>
+            <div class="sub-items">
+              <span class="sub-item">Bizhub C224</span>
+              <span class="sub-item">Bizhub 225i</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-tag"></i> Label & Barcode Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-tag"></i></div>
+          <div class="info">
+            <h4>Zebra Printers <span class="badge">Advanced</span></h4>
+            <p>Industrial label and barcode printers for retail and logistics.</p>
+            <div class="sub-items">
+              <span class="sub-item">Zebra GC420</span>
+              <span class="sub-item">Zebra ZD410</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-tag"></i></div>
+          <div class="info">
+            <h4>Dymo Printers <span class="badge">Value</span></h4>
+            <p>Label printers for shipping, file organization, and product labeling.</p>
+            <div class="sub-items">
+              <span class="sub-item">Dymo LabelWriter 450</span>
+              <span class="sub-item">Dymo LabelWriter 550</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-tag"></i></div>
+          <div class="info">
+            <h4>Brother QL <span class="badge">Advanced</span></h4>
+            <p>Professional label printing for offices and retail environments.</p>
+            <div class="sub-items">
+              <span class="sub-item">QL-810</span>
+              <span class="sub-item">QL-1110</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-camera"></i> Photo Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-camera"></i></div>
+          <div class="info">
+            <h4>Canon SELPHY <span class="badge">Specialized</span></h4>
+            <p>Portable photo printers for high-quality prints.</p>
+            <div class="sub-items">
+              <span class="sub-item">SELPHY CP1300</span>
+              <span class="sub-item">SELPHY QX10</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-camera"></i></div>
+          <div class="info">
+            <h4>Epson SureColor <span class="badge">Professional</span></h4>
+            <p>Professional-grade photo printers for photographers and artists.</p>
+            <div class="sub-items">
+              <span class="sub-item">SureColor P600</span>
+              <span class="sub-item">SureColor P900</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-building"></i> Large Format Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-building"></i></div>
+          <div class="info">
+            <h4>HP DesignJet <span class="badge">Specialized</span></h4>
+            <p>Wide-format printing for blueprints, posters, and banners.</p>
+            <div class="sub-items">
+              <span class="sub-item">DesignJet T230</span>
+              <span class="sub-item">DesignJet T630</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-building"></i></div>
+          <div class="info">
+            <h4>Canon imagePROGRAF <span class="badge">Specialized</span></h4>
+            <p>Professional large format printers for architectural and photographic applications.</p>
+            <div class="sub-items">
+              <span class="sub-item">imagePROGRAF TM-200</span>
+              <span class="sub-item">imagePROGRAF PRO-2100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-cube"></i> 3D Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-cube"></i></div>
+          <div class="info">
+            <h4>Ultimaker <span class="badge">Innovation</span></h4>
+            <p>Professional 3D printers for prototyping and production.</p>
+            <div class="sub-items">
+              <span class="sub-item">Ultimaker 2+</span>
+              <span class="sub-item">Ultimaker S3</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-cube"></i></div>
+          <div class="info">
+            <h4>Formlabs <span class="badge">Innovation</span></h4>
+            <p>SLA and SLS 3D printers for high-resolution prints.</p>
+            <div class="sub-items">
+              <span class="sub-item">Form 3</span>
+              <span class="sub-item">Form 3L</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-receipt"></i> POS & Receipt Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-receipt"></i></div>
+          <div class="info">
+            <h4>Epson TM <span class="badge">Expert</span></h4>
+            <p>Industry-leading POS receipt printers for retail and hospitality.</p>
+            <div class="sub-items">
+              <span class="sub-item">TM-T88</span>
+              <span class="sub-item">TM-M30</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-receipt"></i></div>
+          <div class="info">
+            <h4>Star Micronics <span class="badge">Expert</span></h4>
+            <p>Versatile POS printers for retail and hospitality.</p>
+            <div class="sub-items">
+              <span class="sub-item">Star TSP650</span>
+              <span class="sub-item">Star mPOP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title"><i class="fas fa-id-card"></i> ID Card Printers</h3>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-id-card"></i></div>
+          <div class="info">
+            <h4>Zebra ID <span class="badge">Specialized</span></h4>
+            <p>Secure ID card printing for identification and access control.</p>
+            <div class="sub-items">
+              <span class="sub-item">Zebra ZC100</span>
+              <span class="sub-item">Zebra ZC300</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="diagram-icon"><i class="fas fa-id-card"></i></div>
+          <div class="info">
+            <h4>Evolis <span class="badge">Specialized</span></h4>
+            <p>High-quality ID card printers for various applications.</p>
+            <div class="sub-items">
+              <span class="sub-item">Evolis Primacy</span>
+              <span class="sub-item">Evolis Zenius</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Pierawafs IT Consultant</h4>
+          <p>Driving digital resilience & innovation. <br>Global IT advisory with local expertise.</p>
+          <div class="social" style="margin-top: 16px;">
+            <i class="fab fa-linkedin-in"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-github"></i>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <p><a href="#services">Services</a></p>
+          <p><a href="#about">About us</a></p>
+          <p><a href="#testimonials">Success stories</a></p>
+          <p><a href="#contact">Contact</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <p>Privacy Policy</p>
+          <p>Terms of Service</p>
+          <p>Cookie settings</p>
+        </div>
+        <div class="footer-col">
+          <h4>Office</h4>
+          <p>Pierawafs Consulting Ltd.<br> Eldoret, Kenyatta avenue 94103,<br> ICOO PLAZA</p>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2025 Pierawafs IT Consultant. All rights reserved. Future-ready solutions.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize EmailJS with your public key
+    (function() {
+      emailjs.init("SZ8cGxI1tRZfZEhAi");
+    })();
+
+    // Smooth navigation for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ===== DETAIL OVERLAY FUNCTIONS =====
+    function openDetail(service) {
+      document.querySelectorAll('.detail-overlay').forEach(el => {
+        el.classList.remove('active');
+      });
+      
+      const overlay = document.getElementById(service + 'Overlay');
+      if (overlay) {
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        const items = overlay.querySelectorAll('.service-item');
+        items.forEach((item, index) => {
+          item.style.animation = 'none';
+          item.offsetHeight;
+          item.style.animation = `slideUp 0.5s ease ${index * 0.05 + 0.05}s forwards`;
+        });
+      }
+    }
+
+    function closeDetail(service) {
+      const overlay = document.getElementById(service + 'Overlay');
+      if (overlay) {
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    document.querySelectorAll('.detail-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.detail-overlay.active').forEach(overlay => {
+          overlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        });
+      }
+    });
+
+    // ===== CONTACT FORM WITH EMAILJS =====
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      formStatus.className = 'form-status loading';
+      formStatus.innerHTML = '<span class="spinner"></span> Sending your message...';
+      submitBtn.disabled = true;
+
+      const name = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const message = document.getElementById('messageInput').value.trim();
+
+      const templateParams = {
+        from_name: name,
+        from_email: email,
+        from_phone: phone || 'Not provided',
+        message: message,
+        to_email: 'pierawafs947@gmail.com'
+      };
+
+      emailjs.send('service_ce3034a','template_6asqeg9', templateParams)
+        .then(function(response) {
+          formStatus.className = 'form-status success';
+          formStatus.innerHTML = '✅ Thank you! Your inquiry has been sent. We\'ll contact you within 24 hours.';
+          contactForm.reset();
+          submitBtn.disabled = false;
+          contactForm.classList.remove('highlight-form');
+          setTimeout(() => {
+            formStatus.className = 'form-status';
+            formStatus.innerHTML = '';
+          }, 6000);
+        }, function(error) {
+          formStatus.className = 'form-status error';
+          formStatus.innerHTML = '❌ Oops! Something went wrong. Please try again or call us directly at +254797887980.';
+          submitBtn.disabled = false;
+          console.error('Email error:', error);
+          setTimeout(() => {
+            formStatus.className = 'form-status';
+            formStatus.innerHTML = '';
+          }, 8000);
+        });
+    });
+
+    // Stats hover effect
+    document.querySelectorAll('.stat-item h4').forEach(stat => {
+      stat.addEventListener('mouseenter', () => {
+        stat.style.transform = "scale(1.02)";
+        stat.style.transition = "0.1s";
+      });
+      stat.addEventListener('mouseleave', () => {
+        stat.style.transform = "scale(1)";
+      });
+    });
+  </script>
+</body>
+</html>
